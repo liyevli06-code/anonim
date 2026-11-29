@@ -1,155 +1,339 @@
-<!DOCTYPE html><html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Insurance Tycoon (Copy)</title>
-<style>
-:root{--bg:#eef2f9;--pn:#fff;--p2:#e3e9f5;--ink:#0b1730;--mu:#5a6785;--gold:#b8901f;--ln:#cfd7e8;--ok:#1a8f5a;--bad:#c93a3a;--nv:#14295a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081226;--pn:#10224a;--p2:#17306a;--ink:#f3f5fb;--mu:#9fb0d6;--gold:#e0b84a;--ln:#27407a;--ok:#3ecf8e;--bad:#ff6b6b;--nv:#0a1a3d}}
-:root[data-theme="dark"]{--bg:#081226;--pn:#10224a;--p2:#17306a;--ink:#f3f5fb;--mu:#9fb0d6;--gold:#e0b84a;--ln:#27407a;--ok:#3ecf8e;--bad:#ff6b6b;--nv:#0a1a3d}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Segoe UI",sans-serif}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nv);z-index:10}
-#app{display:grid;grid-template-columns:200px 1fr;min-height:100vh}
-nav{background:var(--nv);color:#fff;padding:16px 10px;display:flex;flex-direction:column;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);height:100vh}
-nav h1{font-size:17px;margin:0 0 2px;color:#e0b84a}nav small{color:#9fb0d6;margin-bottom:10px}
-nav button{all:unset;cursor:pointer;padding:10px 12px;border-radius:10px;color:#dfe6f7}nav button:hover{background:#ffffff18}nav button.on{background:#e0b84a;color:#0b1730;font-weight:600}
-nav .sp{flex:1}
-main{padding:12px 16px 80px;min-width:0}
-.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-bottom:14px}
-.chip{background:var(--pn);border:1px solid var(--ln);border-top:3px solid var(--gold);border-radius:10px;padding:7px 10px}.chip small{display:block;color:var(--mu);font-size:11px}.chip b{font-size:15px}
-.card{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px}.card h3{margin:0 0 6px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.mu{color:var(--mu)}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:5px 6px;border-bottom:1px solid var(--ln);text-align:left}th{color:var(--mu);font-weight:500}.tw{overflow-x:auto}
-.b{all:unset;cursor:pointer;background:var(--gold);color:#0b1730;padding:9px 14px;border-radius:10px;font-weight:600;text-align:center;display:inline-block;margin:3px 3px 3px 0}.b:hover{filter:brightness(1.1)}.b.s{background:var(--p2);color:var(--ink)}.b.d{background:var(--bad);color:#fff}.b[disabled],.b.off{opacity:.4;pointer-events:none}
-.scene{position:relative;height:150px;border-radius:14px;margin-bottom:12px;overflow:hidden;background:linear-gradient(#1b3a7a,#0e2150);color:#fff}
-.scene .wall{position:absolute;top:10px;left:14px;font-weight:600;color:#e0b84a}.scene .qu{position:absolute;top:10px;right:14px;font-size:20px}.scene .qu small{font-size:12px;margin-left:6px}
-.scene .desk{position:absolute;bottom:0;left:0;right:0;height:46px;background:#8a6a1c;border-top:4px solid #e0b84a;padding:10px 16px;text-align:right}
-.cu{position:absolute;bottom:40px;left:42%;font-size:56px}.cu.enter{animation:w 1s ease-out}@keyframes w{from{left:-80px;opacity:0}to{left:42%;opacity:1}}
-.chat{max-height:190px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:8px 0}.m{padding:7px 10px;border-radius:12px;max-width:88%}.m.c{background:var(--p2)}.m.p{background:var(--gold);color:#0b1730;align-self:flex-end}
-.tag{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;color:#fff}.tag.ok{background:#1a8f5a}.tag.mid{background:#b08a12}.tag.hi{background:#d9731f}.tag.bad{background:#c93a3a}
-.gg{height:14px;border-radius:9px;position:relative;margin:8px 0;background:linear-gradient(90deg,#3ecf8e 30%,#e0b84a 30% 60%,#f08a3c 60% 80%,#e0645a 80%)}.gg i{position:absolute;top:-4px;width:6px;height:22px;background:var(--ink);border-radius:3px}
-.bar{height:8px;background:var(--p2);border-radius:5px;margin:3px 0 8px}.bar i{display:block;height:100%;background:var(--gold);border-radius:5px}
-input[type=range]{width:100%;accent-color:var(--gold)}.ch{width:100%;height:auto}.dn{width:130px}.pie{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.pie i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px}
-.ov{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}.md{background:var(--pn);border:2px solid var(--gold);border-radius:16px;padding:20px;max-width:460px;width:100%}
-#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--nv);color:#fff;border:1px solid var(--gold);padding:10px 16px;border-radius:12px;opacity:0;transition:.3s;z-index:60;max-width:90vw;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:760px){#app{grid-template-columns:1fr}nav{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;flex-direction:row;overflow-x:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}nav h1,nav small,nav .sp{display:none}nav button{white-space:nowrap;padding:8px 10px;font-size:13px}.g2{grid-template-columns:1fr}.cu{font-size:44px}}
-</style></head><body><div id="app"><nav id="nav"></nav><main><div class="top" id="top"></div><div id="main"></div></main></div><div id="mod"></div><div id="toast"></div>
-<script>
-const KEY='insTycoonV1',DY=30;
-const $=s=>document.querySelector(s),R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,P=a=>a[R(0,a.length-1)],C=(v,a,b)=>Math.max(a,Math.min(b,v)),M=n=>Math.round(n).toLocaleString('en-US')+' ₼';
-const T={car:{n:'Avtomobil',i:'🚗',sev:.45,pm:1,u:0},health:{n:'Sağlamlıq',i:'🩺',sev:.35,pm:1,u:0},life:{n:'Həyat',i:'❤️',sev:.8,pm:.2,u:8000},home:{n:'Ev',i:'🏠',sev:.4,pm:.5,u:6000},biz:{n:'Biznes',i:'🏢',sev:.45,pm:.6,u:12000},travel:{n:'Səyahət',i:'✈️',sev:.25,pm:1,u:4000}};
-const NM=[['Murad',0],['Elçin',0],['Aygün',1],['Nigar',1],['Rəşad',0],['Leyla',1],['Kamran',0],['Səbinə',1],['Tural',0],['Günel',1]],SN=['Əliyev','Məmmədov','Hüseynov','Quliyev','Həsənov','İsmayılov','Rzayev','Babayev'];
-const JB=[['Müəllim',0],['Taksi sürücüsü',8],['Mühəndis',0],['Həkim',0],['Tikinti işçisi',10],['Satıcı',2],['Proqramçı',0],['Kuryer',7],['Aşpaz',3],['Mühasib',0]];
-const HID={car:'Əslində son illərdə daha 2 qəzası olub',health:'Gizlədilmiş xroniki xəstəlik var',life:'Əvvəl ürək əməliyyatı keçirib',home:'Evdə əvvəl yanğın olub',biz:'Əvvəlki şirkət ödənişi rədd edib',travel:'Riskli ekstremal fəaliyyət planlayır'};
-const INT={car:'Avtomobilimi sığortalatmaq istəyirəm.',health:'Sağlamlıq sığortası almaq istəyirəm.',life:'Həyat sığortası almaq istəyirəm.',home:'Evimi sığortalatmaq istəyirəm.',biz:'Biznesimi sığortalatmaq istəyirəm.',travel:'Səyahət sığortası almaq istəyirəm.'};
-const WHY={car:'Yollarda risk çoxdur, arxayın olmaq istəyirəm.',health:'Ailəm üçün sabit təminat lazımdır.',life:'Övladlarımın gələcəyini qorumaq istəyirəm.',home:'Ev bütün yığdığımdır, risk etmək istəmirəm.',biz:'Bank kredit üçün sığorta tələb edir.',travel:'Xaricdə xəstələnmək istəmirəm.'};
-const DSC={car:'avtomobil qəzası',health:'müalicə xərci',life:'həyat sığortası ödənişi',home:'ev zədəsi',biz:'biznes zərəri',travel:'səfər hadisəsi'};
-const RL={A:'Analitik',S:'Satış meneceri',H:'Hüquqşünas'},QS=['Əvvəllər sığorta hadisəniz olub?','Əvvəlki sığorta şirkətiniz hansı olub?','Niyə məhz bu sığortanı seçirsiniz?','Əlavə sənədlər təqdim edə bilərsiniz?'];
-let S,anim=0,tt,rc=0;const pg={},act={};
-const sv=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const ld=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
-const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)};
-const sk=r=>S.st.filter(x=>x.r==r).reduce((s,x)=>s+x.k,0);
-const cost=()=>S.of*120+S.st.reduce((s,x)=>s+40+x.k*35,0);
-const lv=r=>r<=30?['Aşağı risk','ok']:r<=60?['Orta risk','mid']:r<=80?['Yüksək risk','hi']:['Çox yüksək risk','bad'];
-const est=c=>C(Math.round((c.rv?c.tru:c.base)+c.nz*Math.max(2,14-2*S.an-1.5*sk('A'))*(c.doc?.4:1)),1,99);
-const pa=(ty,r)=>T[ty].pm*(.04+r/100*.4);
-const fair=c=>c.v*pa(c.ty,est(c))*T[c.ty].sev*(c.term/DY)*1.4;
-const rel=c=>c.rv?20:C(Math.round(88-c.sus*15-(c.tr=='gizlədən'?10:0)+c.nz*4+(c.doc?8:0)),5,98);
-const av=c=>c.fe?(c.age>55?'👵':'👩'):(c.age>55?'👴':'👨');
-const lvT=()=>S.cash>=500000&&S.rp>=80?'Sığorta imperiyası':S.cash>=250000?'Milli sığortaçı':S.cash>=100000?'Regional şirkət':S.cash>=50000?'Yerli şirkət':'Kiçik ofis';
-function gen(ty){
- const [fn,fe]=P(NM),j=P(JB),age=R(19,66),F=[];let v=10000,term=DY;const a=(l,x,p=0)=>F.push([l,x,p]);
- if(ty=='car'){const m=P([['BMW 530',32000],['Toyota Camry',22000],['Hyundai Elantra',15000],['Mercedes E200',35000],['Lada Vesta',9000],['Kia Rio',11000]]),y=R(2008,2025),ex=Math.min(age-18,R(0,22)),cr=P([0,0,0,1,1,2,3,4]);v=Math.max(3000,m[1]*(1-(2026-y)*.035));a('Avtomobil',m[0]);a('Buraxılış ili',y,2026-y>12?5:0);a('Sürücülük təcrübəsi',ex+' il',ex<3?12:ex<6?4:0);a('Son 3 ildə qəza',cr,cr*9)}
- else if(ty=='health'){const sm=P([0,0,1]),ch=P([0,0,1,2]),b=R(0,3);v=R(10,30)*1000;a('Siqaret',sm?'Bəli':'Xeyr',sm*12);a('Xroniki xəstəlik',ch,ch*11);a('Bədən çəkisi',['Normal','Normal','Artıq çəki','Obez'][b],[0,0,5,9][b])}
- else if(ty=='life'){const fh=R(0,3),sm=P([0,0,1]),hb=R(0,3);v=R(4,15)*10000;term=2*DY;a('Ailə tarixçəsi',['Yoxdur','Yoxdur','Ürək xəstəliyi','Onkoloji'][fh],[0,0,9,11][fh]);a('Siqaret',sm?'Bəli':'Xeyr',sm*10);a('Hobbi',['Yoxdur','Yoxdur','Alpinizm','Motosiklet'][hb],[0,0,10,8][hb])}
- else if(ty=='home'){const ar=R(45,300),ba=R(1,60),al=P([0,1]),fl=P([0,0,1]);v=ar*R(7,14)*100;a('Ev tipi',P(['Mənzil','Həyət evi','Villa']));a('Sahə',ar+' m²');a('Bina yaşı',ba+' il',ba>40?10:ba>20?5:0);a('Siqnalizasiya',al?'Var':'Yoxdur',al?0:8);a('Daşqın zonası',fl?'Bəli':'Xeyr',fl*12)}
- else if(ty=='biz'){const s=R(0,4),y=R(0,20),fs=P([0,1]),pc=R(0,3);v=R(50,250)*1000;a('Sahə',['Restoran','Mağaza','Tikinti','İT şirkəti','Zavod'][s],[8,4,12,1,10][s]);a('İşçi sayı',R(2,80));a('Fəaliyyət müddəti',y+' il',y<2?9:0);a('Yanğın təhlükəsizliyi',fs?'Var':'Yoxdur',fs?0:9);a('Əvvəlki ödənişlər',pc,pc*6)}
- else{const d=R(0,5),days=R(3,30),ac=R(0,4);v=10000;term=days;a('Ölkə',['Türkiyə','Gürcüstan','Dubay','ABŞ','Tailand','Avropa'][d],[2,1,3,5,6,2][d]);a('Səfər müddəti',days+' gün',days>20?4:0);a('Fəaliyyət',['Turizm','Turizm','Biznes','Dağ xizəyi','Dayvinq'][ac],[0,0,0,10,9][ac])}
- a('Peşə',j[0],ty=='travel'?0:j[1]);a('Yaş',age,age>60?7:age>50?3:(ty=='car'&&age<25?9:0));
- const tr=P(['dürüst','dürüst','dürüst','tələskən','tələskən','gizlədən','gizlədən']),hid=tr=='gizlədən'?{t:HID[ty],p:R(14,28)}:null,base=C(12+F.reduce((s,x)=>s+x[2],0),2,99);
- return{id:++S.nid,ty,name:fn+' '+P(SN)+(fe?'a':''),fe,age,job:j[0],inc:R(7,45)*100,F,v:Math.round(v),term,tr,hid,base,tru:C(base+(hid?hid.p:0),2,99),nz:Math.random()*2-1,rv:0,sus:0,doc:0,pat:tr=='tələskən'?2:4,asked:{},chat:[],pc:P(['Yeni müştəri','Pasha Sığorta','AzSığorta','Atəşgah']),fr:tr=='gizlədən'?.45:.04}}
-function newGame(){S={day:1,cash:25000,rp:50,of:1,an:0,mk:0,cm:0,pt:0,st:[],un:{car:1,health:1},ct:[],hs:[],q:[],cur:null,cd:[],pq:[],ti:0,tp:0,cs:0,bad:0,good:0,lg:[],won:0,ao:0,mu:1,over:0,nid:0,pg:'rec'};cands();dayStart()}
-function cands(){S.cd=[...Array(3)].map(()=>({n:P(NM)[0]+' '+P(SN),r:P(['A','S','H']),k:R(1,5)}))}
-function dayStart(){const n=C(R(3,5)+S.of+sk('S')+(S.mk>0?2:0)+(S.pt>0?2:0)+Math.floor(S.rp/35)-(S.cm>0?2:0),2,14),ks=Object.keys(T).filter(k=>S.un[k]);S.q=[...Array(n)].map(()=>gen(P(ks)));next()}
-function next(){const c=S.cur=S.q.shift()||null;if(c){S.ao=0;S.mu=1;anim=1;c.chat.push({w:'c',t:{dürüst:'Salam, direktor! ',tələskən:'Salam, tez olsun, vaxtım azdır! ',gizlədən:'Salam. Sadə bir iş, çox sual verməyin. '}[c.tr]+INT[c.ty]})}}
-const fin=()=>{next();sv();draw()};
-act.pg=v=>{S.pg=v;sv();draw()};
-act.q=i=>{const c=S.cur;if(!c||c.asked[i])return;c.asked[i]=1;c.chat.push({w:'p',t:QS[i]});let t,h=c.tr=='gizlədən'&&!c.rv,tr=c.tr=='tələskən';
- const rv=p=>{if(Math.random()<p){c.rv=1;return true}c.sus++;return false};
- if(i==0)t=h?(rv(.35+.1*sk('A'))?'Yaxşı, etiraf edim... '+c.hid.t+'.':'Xeyr, heç bir problem olmayıb.'):(c.base>45?'Bəli, əvvəl bir neçə hadisə olub, hamısı bildirilib.':'Xeyr, ciddi bir hadisə olmayıb.');
- if(i==1){if(h)c.sus++;t=h?'Yadımda deyil, əhəmiyyəti yoxdur.':c.pc=='Yeni müştəri'?'Əvvəl sığortalı olmamışam.':'Əvvəl '+c.pc+' ilə işləmişəm.'}
- if(i==2){if(h)c.sus++;t=h?'Sadəcə lazımdır, vəssalam.':tr?'Tez bağlayaq, vaxtım yoxdur.':WHY[c.ty]}
- if(i==3){if(c.tr=='dürüst'){c.doc=1;t='Bəli, sənədlər burada.'}else if(tr){c.pat--;t='Sənəd üçün vaxtım yoxdur.'}else t=rv(.6+.05*sk('H'))?(c.doc=1,'Sənədlər... əslində: '+c.hid.t+'.'):'Sənədlər evdə qalıb.'}
- c.chat.push({w:'c',t});c.pat-=tr?2:1;if(c.pat<=0){S.rp-=1;toast(c.name+' səbirsizləşib getdi (-1 reputasiya).');return fin()}sv();draw()};
-act.dec=v=>{const c=S.cur;if(!c)return;if(v=='ask'){S.ao=!S.ao;return draw()}
- if(v=='no'){if(c.tru>=61){S.good++;S.rp+=.5;toast('Düzgün qərar: bu müştərinin real riski yüksək idi.')}else{S.bad++;S.rp-=c.tru<=30?1.5:.5;toast('Yaxşı müştəri itirildi. Davamlı imtina inkişafa mane olur.')}return fin()}
- const m=v=='up'?Math.min(2.2,S.mu*1.35):S.mu,pr=fair(c)*m,p=(m<=1.05?.97:Math.max(.04,1-(m-1.05)*1.5))*(c.tr=='tələskən'?.85:1)*(S.cm>0?.9:1)*(pr>c.inc*6?.7:1);
- if(Math.random()>p){S.rp-=.3;toast('Müştəri qiyməti qəbul etmədi və getdi.');return fin()}
- S.cash+=pr;S.ti+=pr;S.cs++;S.rp+=.3;S.ct.push({id:c.id,nm:c.name,ty:c.ty,pr:Math.round(pr),st:S.day,en:S.day+c.term,v:c.v,tru:c.tru,es:est(c),hid:!!c.hid,fr:c.fr,cl:0,s:'A'});toast('Müqavilə bağlandı: +'+M(pr));fin()};
-act.end=()=>{if(S.pq.length||S.over)return;S.cur=null;S.q=[];
- S.ct.forEach(c=>{if(c.s!='A')return;if(S.day>=c.en){c.s='B';S.rp+=.2;return}if(Math.random()<pa(c.ty,c.tru)/DY)S.pq.push({k:'cl',id:c.id,amt:Math.min(c.v,Math.round(c.v*T[c.ty].sev*(.3+Math.random()*1.2))),fr:Math.random()<c.fr})});
- S.cash-=cost();
- if(Math.random()<.45){const e=[];if(!S.cm)e.push('comp');e.push('news');if(S.rp>=45&&!S.pt)e.push('part');if(S.day>5)e.push('big');if(S.ct.some(c=>c.s=='A'))e.push('disc');const k=P(e),q={k:'ev',e:k};
-  if(k=='news')q.d=S.good-S.bad+R(-1,2)>=0?4:-6;if(k=='disc'){const c=P(S.ct.filter(c=>c.s=='A'));q.id=c.id}S.pq.push(q)}
- S.pq.push({k:'sum'});sv();draw()};
-act.cl=v=>{const q=S.pq.shift(),c=S.ct.find(x=>x.id==q.id);c.cl++;const pay=()=>{S.cash-=q.amt;S.tp+=q.amt};
- if(v=='pay'){pay();if(q.fr){toast('Sonradan məlum oldu: iddia saxta idi! '+M(q.amt)+' itirildi.');S.rp-=1}else{S.rp+=1;toast('Ödəniş edildi, müştəri razı qaldı.')}}
- if(v=='inv'){S.cash-=250;S.tp+=250;if(q.fr&&Math.random()<.5+.08*sk('H')){S.rp+=2;toast('Fırıldaq aşkarlandı! Ödəniş edilmədi.')}else{pay();S.rp-=.5;toast(q.fr?'Fırıldaq sübut olunmadı, ödəniş edildi.':'İddia düzgün idi, ödəniş edildi.')}}
- if(v=='rej'){if(q.fr){S.rp+=2;toast('Düzgün qərar: iddia saxta idi.')}else{S.cash-=q.amt*1.25;S.tp+=q.amt*1.25;S.rp-=7;S.bad++;toast('Haqlı iddianı rədd etdiniz: məhkəmə + reputasiya zərbəsi!')}}
- sv();draw()};
-act.ev=v=>{const q=S.pq.shift();
- if(q.e=='comp')S.cm=15;if(q.e=='news')S.rp+=q.d;
- if(q.e=='part'&&v=='y'&&S.cash>=3000){S.cash-=3000;S.pt=14;toast('Əməkdaşlıq başladı: 14 gün ərzində +2 müştəri.')}
- if(q.e=='big'&&v=='y'){S.cash+=26000;S.ti+=26000;S.cs++;S.ct.push({id:++S.nid,nm:'Azərbaycan Logistika MMC',ty:'biz',pr:26000,st:S.day,en:S.day+DY,v:150000,tru:R(35,85),es:60,hid:0,fr:.05,cl:0,s:'A'});toast('Böyük müqavilə bağlandı: +26 000 ₼')}
- if(q.e=='disc'&&v=='y'){const c=S.ct.find(x=>x.id==q.id);c.s='X';S.cash-=c.pr*.4;S.tp+=c.pr*.4;S.rp+=c.hid?1:-2;toast(c.hid?'Düzgün qərar: gizlədilmiş məlumat var idi.':'Müştəri narazı qaldı (-2 reputasiya).')}
- sv();draw()};
-act.sum=()=>{S.pq.shift();S.hs.push({d:S.day,b:Math.round(S.cash),i:Math.round(S.ti),p:Math.round(S.tp)});S.hs=S.hs.slice(-60);S.lg.unshift(`Gün ${S.day}: gəlir ${M(S.ti)}, ödəniş ${M(S.tp)}, xərc ${M(cost())}`);S.lg=S.lg.slice(0,12);
- S.day++;S.ti=S.tp=0;['mk','cm','pt'].forEach(k=>S[k]=Math.max(0,S[k]-1));S.rp=C(S.rp,0,100);
- if(S.cash<0||S.rp<=0)S.over=1;else{if(!S.won&&S.cash>=500000&&S.rp>=80){S.won=1;S.pq.push({k:'win'})}cands();dayStart()}sv();draw()};
-act.win=()=>{S.pq.shift();sv();draw()};
-act.rs=()=>{newGame();sv();draw()};
-act.reset=()=>{if(rc){rc=0;return act.rs()}rc=1;toast('Silmək üçün yenidən basın.');setTimeout(()=>rc=0,3000)};
-act.hire=i=>{const x=S.cd[i],f=800+x.k*400;if(S.cash<f)return toast('Kifayət qədər vəsait yoxdur.');if(S.st.length>=S.of*4)return toast('Ofis tutumu doludur. Yeni ofis açın.');S.cash-=f;S.st.push(x);S.cd.splice(i,1);sv();draw()};
-act.fire=i=>{S.st.splice(i,1);sv();draw()};
-const buy=(c,f)=>{if(S.cash<c)return toast('Kifayət qədər vəsait yoxdur.');S.cash-=c;f();sv();draw()};
-act.off=()=>buy(12000*S.of,()=>S.of++);act.mkt=()=>buy(1500,()=>S.mk=7);act.an=()=>S.an<5&&buy(5000*(S.an+1),()=>S.an++);act.unl=k=>buy(T[k].u,()=>S.un[k]=1);
-const topH=()=>[['Balans',M(S.cash)],['Gün',`${S.day} · həftə ${Math.ceil(S.day/7)}`],['Gündəlik gəlir',M(S.ti)],['Ödənişlər',M(S.tp)],['Xalis mənfəət',M(S.ti-S.tp-cost())],['Müştəri sayı',S.cs],['Aktiv müqavilə',S.ct.filter(x=>x.s=='A').length],['Reputasiya',Math.round(S.rp)+'/100']].map(x=>`<div class=chip><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');
-const navH=()=>`<h1>🛡️ Insurance Tycoon</h1><small>${lvT()}</small>`+[['rec','🏢 Qəbul'],['ana','🔎 Analiz'],['con','📑 Müqavilələr'],['sta','📈 Statistika'],['dev','🚀 İnkişaf']].map(x=>`<button class="${S.pg==x[0]?'on':''}" data-a=pg data-v=${x[0]}>${x[1]}</button>`).join('')+`<div class=sp></div><button data-a=end>🌙 Günü bitir</button><button data-a=reset>♻️ Yenidən</button>`;
-pg.rec=()=>{const c=S.cur,sc=`<div class=scene><div class=wall>🏛️ ${lvT()}</div><div class=qu>${'🧍'.repeat(Math.min(S.q.length,10))}<small>Növbədə: ${S.q.length}</small></div>${c?`<div class="cu${anim?' enter':''}">${av(c)}</div>`:''}<div class=desk>🧑‍💼 Direktor masası</div></div>`;
- if(!c)return sc+`<div class=card><h3>Bugünkü növbə bitdi</h3><p class=mu>Bütün müştərilər qəbul edildi. Günü bitirib gəlir, xərc və hadisələri görün.</p><button class=b data-a=end>🌙 Günü bitir</button></div>`;
- const r=est(c),l=lv(r),rows=[['Sığorta növü',T[c.ty].i+' '+T[c.ty].n],['Sığorta məbləği',M(c.v)],['Müddət',c.ty=='travel'?c.term+' gün':c.term/DY+' il'],...c.F.map(x=>[x[0],x[1]])];if(c.rv)rows.push(['⚠️ Aşkarlandı',c.hid.t]);
- return sc+`<div class=g2><div class=card><h3>${av(c)} ${c.name}</h3><p class=mu>${c.age} yaş · ${c.job} · aylıq gəlir ${M(c.inc)}</p><table>${rows.map(x=>`<tr><th>${x[0]}</th><td>${x[1]}</td></tr>`).join('')}</table></div>
- <div class=card><div class=chat>${c.chat.map(m=>`<div class="m ${m.w}">${m.t}</div>`).join('')}</div>
- ${S.ao?QS.map((q,i)=>`<button class="b s ${c.asked[i]?'off':''}" data-a=q data-v=${i}>${q}</button>`).join(''):''}
- <p>Risk balı: <b>${r}</b> <span class="tag ${l[1]}">${l[0]}</span> <button class="b s" data-a=pg data-v=ana>Ətraflı analiz</button></p>
- <p>Təklif olunan haqq: <b id=pp>${M(fair(c)*S.mu)}</b> <span class=mu>(tarifin ${Math.round(S.mu*100)}%-i)</span></p><input type=range id=pm min=70 max=200 value=${Math.round(S.mu*100)}>
- <button class=b data-a=dec data-v=ok>✅ Təsdiqlə</button><button class=b data-a=dec data-v=up>💰 Yüksək qiymət (+35%)</button><button class=b data-a=dec data-v=ask>🔍 Əlavə məlumat</button><button class="b d" data-a=dec data-v=no>⛔ İmtina</button></div></div>`};
-pg.ana=()=>{const c=S.cur;if(!c)return`<div class=card><h3>Analiz</h3><p class=mu>Hazırda qəbulda müştəri yoxdur. Yeni gün başlayanda analiz burada görünəcək.</p></div>`;
- const r=est(c),l=lv(r),pr=fair(c)*S.mu,el=c.v*T[c.ty].sev*pa(c.ty,r)*c.term/DY,fx=[['Baza risk',12],...c.F.filter(x=>x[2]>0).map(x=>[x[0]+': '+x[1],x[2]])];if(c.rv)fx.push(['Gizlədilmiş: '+c.hid.t,c.hid.p]);const ra=pr/(c.inc*12),rl=rel(c);
- return`<div class=g2><div class=card><h3>${av(c)} ${c.name} · risk analizi</h3><div class=gg><i style="left:${r}%"></i></div><p><b style="font-size:26px">${r}</b> <span class="tag ${l[1]}">${l[0]}</span></p><p class=mu>Risk balı real statistika deyil, oyunun simulyasiya mexanikasıdır. Əlavə sual və sənədlər qiymətləndirməni dəqiqləşdirir.</p>
- <h4>Risk amilləri</h4>${fx.map(x=>`<small>${x[0]} (+${x[1]})</small><div class=bar><i style="width:${C(x[1]*3,4,100)}%"></i></div>`).join('')}</div>
- <div><div class=card><h3>Maliyyə və etibarlılıq</h3><table><tr><th>Aylıq gəlir</th><td>${M(c.inc)}</td></tr><tr><th>Haqqın illik gəlirə nisbəti</th><td>${(ra*100).toFixed(1)}% · ${ra<.1?'Yaxşı':ra<.25?'Orta':'Zəif'}</td></tr><tr><th>Hadisə ehtimalı (illik)</th><td>${Math.round(pa(c.ty,r)*100)}%</td></tr><tr><th>Əvvəlki sığortaçı</th><td>${c.asked[1]?c.pc:'Naməlum (soruşun)'}</td></tr></table>
- <small>Məlumatların etibarlılığı: ${rl}%</small><div class=bar><i style="width:${rl}%"></i></div></div>
- <div class=card><h3>Gəlir və zərər</h3><table><tr><th>Potensial gəlir (haqq)</th><td>${M(pr)}</td></tr><tr><th>Gözlənilən zərər</th><td>${M(el)}</td></tr><tr><th>Gözlənilən mənfəət</th><td style="color:var(--${pr-el>0?'ok':'bad'})">${M(pr-el)}</td></tr><tr><th>Maksimum mümkün zərər</th><td>${M(c.v)}</td></tr></table><button class=b data-a=pg data-v=rec>← Qərar ver</button></div></div></div>`};
-pg.con=()=>{const a=[...S.ct].reverse().slice(0,60);return`<div class=card><h3>Müqavilələr (${S.ct.filter(x=>x.s=='A').length} aktiv)</h3>${a.length?`<div class=tw><table><tr><th>Müştəri</th><th>Növ</th><th>Haqq</th><th>Qalan</th><th>Risk</th><th>Maks. ödəniş</th><th>Hadisə</th><th>Status</th></tr>${a.map(c=>`<tr><td>${c.nm}</td><td>${T[c.ty].i}</td><td>${M(c.pr)}</td><td>${c.s=='A'?Math.max(0,c.en-S.day)+' gün':'-'}</td><td>${c.es}</td><td>${M(c.v*T[c.ty].sev*1.5)}</td><td>${c.cl}</td><td>${{A:'Aktiv',B:'Bitib',X:'Ləğv'}[c.s]}</td></tr>`).join('')}</table></div>`:'<p class=mu>Hələ müqavilə yoxdur.</p>'}</div>`};
-const lineC=(a,w=520,h=150)=>{if(a.length<2)return'<p class=mu>Qrafik üçün ən azı 2 gün lazımdır.</p>';const mx=Math.max(...a),mn=Math.min(...a),s=mx-mn||1;return`<svg viewBox="0 0 ${w} ${h}" class=ch><polyline fill=none stroke="var(--gold)" stroke-width=3 points="${a.map((v,i)=>(10+i*(w-20)/(a.length-1)).toFixed(1)+','+(h-10-(v-mn)/s*(h-20)).toFixed(1)).join(' ')}"/></svg>`};
-const barC=(d,w=520,h=150)=>{if(!d.length)return'<p class=mu>Məlumat yoxdur.</p>';const mx=Math.max(...d.flatMap(x=>[x.i,x.p]),1),bw=(w-20)/d.length;return`<svg viewBox="0 0 ${w} ${h}" class=ch>${d.map((x,i)=>{const hi=x.i/mx*(h-20),hp=x.p/mx*(h-20),X=10+i*bw;return`<rect x=${X} y=${h-10-hi} width=${bw*.4} height=${hi} fill="var(--ok)"/><rect x=${X+bw*.42} y=${h-10-hp} width=${bw*.4} height=${hp} fill="var(--bad)"/>`}).join('')}</svg>`};
-const donut=d=>{const t=d.reduce((s,x)=>s+x[1],0);if(!t)return'<p class=mu>Aktiv müqavilə yoxdur.</p>';let o=0;const col=['#d4af37','#4f7be0','#3ecf8e','#e0645a','#9b7be0','#5cc7d9'];return`<div class=pie><svg viewBox="0 0 42 42" class=dn>${d.map((x,i)=>{const p=x[1]/t*100,e=`<circle cx=21 cy=21 r=15.9 fill=none stroke="${col[i%6]}" stroke-width=7 stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${25-o}"/>`;o+=p;return e}).join('')}</svg><div>${d.map((x,i)=>`<div><i style="background:${col[i%6]}"></i>${x[0]}: ${x[1]}</div>`).join('')}</div></div>`};
-pg.sta=()=>{const A=S.ct.filter(x=>x.s=='A'),h=S.hs.slice(-20),by=Object.keys(T).map(k=>[T[k].n,A.filter(x=>x.ty==k).length]).filter(x=>x[1]),rk=[['Aşağı',0,30],['Orta',31,60],['Yüksək',61,80],['Çox yüksək',81,100]].map(x=>[x[0],A.filter(c=>c.es>=x[1]&&c.es<=x[2]).length]).filter(x=>x[1]);
- return`<div class=g2><div class=card><h3>Balans dinamikası</h3>${lineC(h.map(x=>x.b))}</div><div class=card><h3>Gəlir (yaşıl) / ödəniş (qırmızı)</h3>${barC(h.slice(-14))}</div><div class=card><h3>Portfel: növlər üzrə</h3>${donut(by)}</div><div class=card><h3>Portfel: risk səviyyələri</h3>${donut(rk)}</div></div><div class=card><h3>Gün jurnalı</h3>${S.lg.length?S.lg.map(x=>`<div>${x}</div>`).join(''):'<p class=mu>Hələ tamamlanmış gün yoxdur.</p>'}</div>`};
-pg.dev=()=>`<div class=g3><div class=card><h3>🏢 Ofislər: ${S.of}</h3><p class=mu>Hər ofis +1 müştəri/gün, +4 işçi yeri verir. Kirayə: 120 ₼/gün.</p><button class=b data-a=off>Yeni ofis · ${M(12000*S.of)}</button></div>
-<div class=card><h3>📣 Marketinq</h3><p class=mu>Kampaniya 7 gün +2 müştəri/gün gətirir. ${S.mk>0?'Aktiv: '+S.mk+' gün qalıb.':''}</p><button class=b data-a=mkt>Kampaniya · 1 500 ₼</button></div>
-<div class=card><h3>🧠 Analiz sistemi: səviyyə ${S.an}/5</h3><p class=mu>Risk qiymətləndirmə xətasını azaldır.</p>${S.an<5?`<button class=b data-a=an>Təkmilləşdir · ${M(5000*(S.an+1))}</button>`:'<b>Maksimum</b>'}</div></div>
-<div class=card><h3>📦 Sığorta növləri</h3>${Object.keys(T).map(k=>S.un[k]?`<span class="tag ok">${T[k].i} ${T[k].n} ✓</span> `:`<button class="b s" data-a=unl data-v=${k}>${T[k].i} ${T[k].n} · ${M(T[k].u)}</button>`).join('')}</div>
-<div class=g2><div class=card><h3>👥 İşçilər (${S.st.length}/${S.of*4})</h3>${S.st.length?S.st.map((x,i)=>`<div>${x.n} · ${RL[x.r]} · ⭐${x.k} · ${M(40+x.k*35)}/gün <button class="b s" data-a=fire data-v=${i}>Çıxar</button></div>`).join(''):'<p class=mu>İşçi yoxdur. Analitik riskləri dəqiqləşdirir, satış meneceri müştəri gətirir, hüquqşünas fırıldağı aşkarlayır.</p>'}</div>
-<div class=card><h3>🧾 Namizədlər</h3>${S.cd.length?S.cd.map((x,i)=>`<div>${x.n} · ${RL[x.r]} · ⭐${x.k} <button class=b data-a=hire data-v=${i}>İşə götür ${M(800+x.k*400)}</button></div>`).join(''):'<p class=mu>Növbəti gün yeni namizədlər gələcək.</p>'}</div></div>`;
-function modal(){if(S.over)return`<div class=ov><div class=md><h2>💥 Şirkət bağlandı</h2><p>${S.cash<0?'Balans mənfiyə düşdü.':'Reputasiya sıfıra düşdü.'} ${S.day} gün dayandınız, ${S.cs} müştəri qəbul etdiniz.</p><button class=b data-a=rs>Yenidən başla</button></div></div>`;
- const q=S.pq[0];if(!q)return'';let h='';
- if(q.k=='cl'){const c=S.ct.find(x=>x.id==q.id);h=`<h2>📩 Sığorta hadisəsi</h2><p><b>${c.nm}</b> (${T[c.ty].i} ${T[c.ty].n}) ${DSC[c.ty]} səbəbindən <b>${M(q.amt)}</b> tələb edir.</p><button class=b data-a=cl data-v=pay>Ödə</button><button class="b s" data-a=cl data-v=inv>Araşdır (250 ₼)</button><button class="b d" data-a=cl data-v=rej>Rədd et</button>`}
- if(q.k=='ev'){const e=q.e;h=e=='comp'?`<h2>🏁 Yeni rəqib</h2><p>Bazara yeni sığorta şirkəti daxil oldu. 15 gün müştərilər azalacaq və qiymətə həssas olacaq.</p><button class=b data-a=ev>Anladım</button>`:e=='news'?`<h2>${q.d>0?'🌟 Müsbət rəy':'📰 Mənfi rəy'}</h2><p>${q.d>0?'Müştərilər ədalətli qərarlarınızı tərifləyir (+4 reputasiya).':'Şirkət haqqında mənfi rəy yayıldı (-6 reputasiya). Əvvəlki qərarlarınız təsir göstərdi.'}</p><button class=b data-a=ev>Davam</button>`:e=='part'?`<h2>🤝 Əməkdaşlıq təklifi</h2><p>Böyük şirkət tərəfdaşlıq təklif edir: 3 000 ₼ ödəyin, 14 gün +2 müştəri/gün qazanın.</p><button class=b data-a=ev data-v=y>Qəbul et</button><button class="b s" data-a=ev>Rədd et</button>`:e=='big'?`<h2>💼 Böyük müştəri</h2><p>Azərbaycan Logistika MMC 150 000 ₼ əhatə üçün 26 000 ₼ haqq təklif edir. Risk təxmini ~60, lakin dəqiq deyil. Böyük qazanc, böyük zərər ehtimalı.</p><button class=b data-a=ev data-v=y>Müqavilə bağla</button><button class="b s" data-a=ev>İmtina</button>`:(()=>{const c=S.ct.find(x=>x.id==q.id);return`<h2>⚠️ Məlumat uyğunsuzluğu</h2><p><b>${c.nm}</b> müqaviləsində ${c.hid?'ciddi':'kiçik'} uyğunsuzluq aşkarlandı. Ləğv etsəniz haqqın 40%-i qaytarılır.</p><button class=b data-a=ev data-v=y>Ləğv et</button><button class="b s" data-a=ev>Saxla</button>`})()}
- if(q.k=='sum'){const n=S.ti-S.tp-cost();h=`<h2>🌙 Gün ${S.day} nəticələri</h2><table><tr><th>Gəlir</th><td>${M(S.ti)}</td></tr><tr><th>Sığorta ödənişləri</th><td>${M(S.tp)}</td></tr><tr><th>Xərclər (kirayə, maaş)</th><td>${M(cost())}</td></tr><tr><th>Xalis mənfəət</th><td style="color:var(--${n>=0?'ok':'bad'})">${M(n)}</td></tr><tr><th>Balans</th><td>${M(S.cash)}</td></tr><tr><th>Reputasiya</th><td>${Math.round(S.rp)}</td></tr></table><button class=b data-a=sum>Növbəti gün →</button>`}
- if(q.k=='win')h=`<h2>👑 Təbriklər!</h2><p>Şirkətiniz sığorta imperiyasına çevrildi. İstəsəniz oynamağa davam edə bilərsiniz.</p><button class=b data-a=win>Davam et</button>`;
- return`<div class=ov><div class=md>${h}</div></div>`}
-function draw(){$('#top').innerHTML=topH();$('#nav').innerHTML=navH();$('#main').innerHTML=pg[S.pg]();$('#mod').innerHTML=modal();anim=0}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&act[b.dataset.a])act[b.dataset.a](b.dataset.v)});
-document.addEventListener('input',e=>{if(e.target.id=='pm'&&S.cur){S.mu=e.target.value/100;$('#pp').textContent=M(fair(S.cur)*S.mu);sv()}});
-S=ld();if(!S||!S.pg)newGame();draw();
-</script></body></html>
+// AURA Studio — tək fayllı React + GSAP (ScrollTrigger, SplitText) + Lenis saytı
+// Quraşdırma: npm i react react-dom gsap @gsap/react lenis
+import { useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { SplitText } from 'gsap/SplitText'
+import { useGSAP } from '@gsap/react'
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
+
+gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP)
+
+let lenis = null // App səviyyəsində bir dəfə qurulur
+
+/* ───────── React Bits üslubunda effekt komponentləri ───────── */
+
+// SplitText: mətn hərf/söz-söz görünür (scroll-da və ya yüklənəndə)
+function SplitReveal({ text, as: Tag = 'h2', className = '', by = 'words', onScroll = true, delay = 0 }) {
+  const ref = useRef(null)
+  useGSAP(() => {
+    SplitText.create(ref.current, {
+      type: 'words,chars',
+      autoSplit: true,
+      onSplit: (self) =>
+        gsap.from(by === 'chars' ? self.chars : self.words, {
+          yPercent: 100, opacity: 0, duration: 0.9, stagger: by === 'chars' ? 0.03 : 0.08,
+          ease: 'power3.out', delay,
+          scrollTrigger: onScroll ? { trigger: ref.current, start: 'top 88%' } : undefined,
+        }),
+    })
+  })
+  return <Tag ref={ref} className={className}>{text}</Tag>
+}
+
+// ShinyText: parıldayan mətn
+const ShinyText = ({ text }) => <span className="shiny">{text}</span>
+
+// Magnet: kursora doğru maqnit effekti
+function Magnet({ children, strength = 0.35 }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const el = ref.current
+    const x = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3.out' })
+    const y = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3.out' })
+    const move = (e) => {
+      const r = el.getBoundingClientRect()
+      x((e.clientX - (r.left + r.width / 2)) * strength)
+      y((e.clientY - (r.top + r.height / 2)) * strength)
+    }
+    const leave = () => { x(0); y(0) }
+    el.addEventListener('mousemove', move)
+    el.addEventListener('mouseleave', leave)
+    return () => { el.removeEventListener('mousemove', move); el.removeEventListener('mouseleave', leave) }
+  }, [strength])
+  return <span ref={ref} style={{ display: 'inline-block' }}>{children}</span>
+}
+
+// SpotlightCard: kursoru izləyən işıq
+function SpotlightCard({ children }) {
+  const ref = useRef(null)
+  const move = (e) => {
+    const r = ref.current.getBoundingClientRect()
+    ref.current.style.setProperty('--x', `${e.clientX - r.left}px`)
+    ref.current.style.setProperty('--y', `${e.clientY - r.top}px`)
+  }
+  return <div ref={ref} className="card" onMouseMove={move}>{children}</div>
+}
+
+// CountUp: görünəndə say artır
+function CountUp({ to, suffix = '' }) {
+  const ref = useRef(null)
+  useGSAP(() => {
+    const o = { v: 0 }
+    gsap.to(o, {
+      v: to, duration: 2.2, ease: 'power2.out',
+      scrollTrigger: { trigger: ref.current, start: 'top 90%', once: true },
+      onUpdate: () => { ref.current.textContent = Math.round(o.v) + suffix },
+    })
+  })
+  return <span ref={ref} className="stat__num">0{suffix}</span>
+}
+
+// ScrollReveal: scroll ilə söz-söz aydınlaşır (scrub)
+function ScrollReveal({ children }) {
+  const ref = useRef(null)
+  useGSAP(() => {
+    SplitText.create(ref.current, {
+      type: 'words', autoSplit: true,
+      onSplit: (self) =>
+        gsap.fromTo(self.words, { opacity: 0.1, filter: 'blur(6px)' }, {
+          opacity: 1, filter: 'blur(0px)', stagger: 0.05, ease: 'none',
+          scrollTrigger: { trigger: ref.current, start: 'top 80%', end: 'bottom 55%', scrub: true },
+        }),
+    })
+  })
+  return <p ref={ref} className="about__text">{children}</p>
+}
+
+// Aurora: GSAP ilə hərəkət edən rəngli işıq ləkələri
+function Aurora() {
+  const ref = useRef(null)
+  useGSAP(() => {
+    gsap.utils.toArray('i', ref.current).forEach((b) =>
+      gsap.to(b, {
+        x: () => gsap.utils.random(-220, 220), y: () => gsap.utils.random(-120, 120),
+        scale: () => gsap.utils.random(0.8, 1.4), duration: () => gsap.utils.random(5, 9),
+        repeat: -1, yoyo: true, repeatRefresh: true, ease: 'sine.inOut',
+      }))
+  }, { scope: ref })
+  return <div ref={ref} className="aurora"><i /><i /><i /></div>
+}
+
+// Particles: canvas fonunda üzən hissəciklər
+function Particles({ count = 90 }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const c = ref.current, ctx = c.getContext('2d')
+    let w, h, raf
+    const size = () => { w = c.width = c.offsetWidth; h = c.height = c.offsetHeight }
+    size()
+    const ps = Array.from({ length: count }, () => ({
+      x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.6 + 0.4,
+      vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+    }))
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h)
+      ps.forEach((p) => {
+        p.x = (p.x + p.vx + w) % w; p.y = (p.y + p.vy + h) % h
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7)
+        ctx.fillStyle = p.r > 1.4 ? '#00d4ff' : '#ffffffaa'; ctx.fill()
+      })
+      raf = requestAnimationFrame(draw)
+    }
+    draw()
+    addEventListener('resize', size)
+    return () => { cancelAnimationFrame(raf); removeEventListener('resize', size) }
+  }, [count])
+  return <canvas ref={ref} className="particles" />
+}
+
+/* ───────── Bölmələr ───────── */
+
+function ScrollProgress() {
+  const bar = useRef(null)
+  useGSAP(() => {
+    gsap.to(bar.current, {
+      scaleX: 1, ease: 'none',
+      scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 0.3 },
+    })
+  })
+  return <div ref={bar} className="progress" />
+}
+
+const LINKS = [['#hero', 'Ana səhifə'], ['#about', 'Haqqımızda'], ['#services', 'Xidmətlər'], ['#contact', 'Əlaqə']]
+const go = (e, id) => { e.preventDefault(); lenis?.scrollTo(id) }
+
+function Navbar() {
+  const nav = useRef(null)
+  useGSAP(() => {
+    gsap.from(nav.current, { yPercent: -100, opacity: 0, duration: 0.9, ease: 'power3.out', delay: 0.2 })
+    ScrollTrigger.create({ start: 80, end: 'max', toggleClass: { targets: nav.current, className: 'scrolled' } })
+  })
+  return (
+    <header ref={nav} className="nav">
+      <a href="#hero" className="nav__logo" onClick={(e) => go(e, '#hero')}>AURA<span>.</span></a>
+      <nav className="nav__links">
+        {LINKS.map(([id, label]) => <a key={id} href={id} onClick={(e) => go(e, id)}>{label}</a>)}
+      </nav>
+    </header>
+  )
+}
+
+function Hero() {
+  const root = useRef(null)
+  useGSAP(() => {
+    gsap.to('.hero__content', {
+      yPercent: 25, opacity: 0, ease: 'none',
+      scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
+    })
+    gsap.from('.hero__cta', { y: 30, opacity: 0, duration: 1, delay: 1.2, ease: 'power3.out' })
+  }, { scope: root })
+  return (
+    <section id="hero" ref={root} className="hero">
+      <Aurora />
+      <div className="hero__content">
+        <ShinyText text="Rəqəmsal məhsul studiyası" />
+        <SplitReveal as="h1" className="hero__title" text="Ideyalarınızı canlı təcrübəyə çeviririk" onScroll={false} delay={0.3} />
+        <div className="hero__cta">
+          <Magnet><a href="#contact" className="btn" onClick={(e) => go(e, '#contact')}>Layihəyə başla</a></Magnet>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function About() {
+  return (
+    <section id="about" className="section">
+      <p className="eyebrow">Haqqımızda</p>
+      <ScrollReveal>
+        Biz dizayn, mühəndislik və hərəkət dilini bir araya gətirən kiçik, lakin ambisiyalı komandayıq. Hər layihədə məqsədimiz sadədir: istifadəçinin xatırlayacağı, biznesin isə ölçə biləcəyi təcrübə yaratmaq.
+      </ScrollReveal>
+    </section>
+  )
+}
+
+const SERVICES = [
+  ['🌐', 'Veb saytlar', 'Sürətli, responsive və animasiyalı müasir saytlar.'],
+  ['📱', 'Mobil tətbiqlər', 'iOS və Android üçün rahat, estetik tətbiqlər.'],
+  ['🎨', 'Brend dizaynı', 'Loqo, rəng sistemi və vizual kimlik.'],
+  ['⚡', 'Hərəkət dizaynı', 'Mikro-animasiyalar və scroll təcrübələri.'],
+]
+
+function Services() {
+  const grid = useRef(null)
+  useGSAP(() => {
+    gsap.from('.card', {
+      y: 70, opacity: 0, duration: 0.9, stagger: 0.15, ease: 'power3.out',
+      scrollTrigger: { trigger: grid.current, start: 'top 80%' },
+    })
+  }, { scope: grid })
+  return (
+    <section id="services" className="section">
+      <p className="eyebrow">Xidmətlər</p>
+      <SplitReveal text="Nə edirik" className="section__title" by="chars" />
+      <div ref={grid} className="grid">
+        {SERVICES.map(([icon, title, text]) => (
+          <SpotlightCard key={title}>
+            <div className="card__icon">{icon}</div><h3>{title}</h3><p>{text}</p>
+          </SpotlightCard>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+const STATS = [[120, '+', 'Tamamlanmış layihə'], [45, '+', 'Məmnun müştəri'], [8, '', 'İllik təcrübə'], [99, '%', 'Müştəri məmnuniyyəti']]
+
+function Stats() {
+  return (
+    <section className="section stats">
+      {STATS.map(([to, suffix, label]) => (
+        <div key={label} className="stat"><CountUp to={to} suffix={suffix} /><span>{label}</span></div>
+      ))}
+    </section>
+  )
+}
+
+function Contact() {
+  const [sent, setSent] = useState(false)
+  const submit = (e) => { e.preventDefault(); setSent(true) } // burada öz API-nizi çağırın
+  return (
+    <section id="contact" className="section contact">
+      <Particles />
+      <div className="contact__inner">
+        <p className="eyebrow">Əlaqə</p>
+        <SplitReveal text="Gəlin birlikdə yaradaq" className="section__title" />
+        {sent ? (
+          <p className="sent">Təşəkkürlər! Tezliklə sizinlə əlaqə saxlayacağıq.</p>
+        ) : (
+          <form onSubmit={submit} className="form">
+            <input required placeholder="Adınız" />
+            <input required type="email" placeholder="E-poçt" />
+            <textarea required rows="4" placeholder="Layihəniz haqqında" />
+            <button className="btn" type="submit">Göndər</button>
+          </form>
+        )}
+      </div>
+    </section>
+  )
+}
+
+const Footer = () => <footer className="footer">© {new Date().getFullYear()} AURA Studio. Bütün hüquqlar qorunur.</footer>
+
+/* ───────── App ───────── */
+
+export default function App() {
+  useEffect(() => {
+    // Lenis bir dəfə qurulur və gsap.ticker ilə sinxronlaşır
+    lenis = new Lenis({ duration: 1.2, autoRaf: false })
+    lenis.on('scroll', ScrollTrigger.update)
+    const tick = (t) => lenis.raf(t * 1000)
+    gsap.ticker.add(tick)
+    gsap.ticker.lagSmoothing(0)
+    return () => { gsap.ticker.remove(tick); lenis.destroy(); lenis = null }
+  }, [])
+
+  return (
+    <>
+      <style>{CSS}</style>
+      <ScrollProgress />
+      <Navbar />
+      <main><Hero /><About /><Services /><Stats /><Contact /></main>
+      <Footer />
+    </>
+  )
+}
+
+const CSS = `
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap');
+:root{--bg:#06070f;--card:#0e1020;--ink:#f2f4ff;--mu:#9aa4c7;--ac:#00d4ff;--ln:#1d2140}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,.nav__logo,.stat__num,.about__text{font-family:'Space Grotesk',sans-serif}
+a{color:inherit;text-decoration:none}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#7b2ff7,var(--ac));transform:scaleX(0);transform-origin:0 50%;z-index:100}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;transition:background .3s}
+.nav.scrolled{background:#06070fcc;backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.nav__logo{font-weight:700;font-size:22px}.nav__logo span{color:var(--ac)}
+.nav__links{display:flex;gap:26px}.nav__links a{color:var(--mu);transition:color .2s}.nav__links a:hover{color:var(--ink)}
+.hero{position:relative;min-height:100vh;display:grid;place-items:center;overflow:hidden;text-align:center}
+.aurora{position:absolute;inset:0;filter:blur(90px);opacity:.55}
+.aurora i{position:absolute;width:42vw;height:42vw;border-radius:50%}
+.aurora i:nth-child(1){background:#3a29ff;left:5%;top:10%}.aurora i:nth-child(2){background:#00d4ff;right:5%;top:30%}.aurora i:nth-child(3){background:#7b2ff7;left:35%;bottom:-15%}
+.hero__content{position:relative;padding:0 5vw;max-width:980px}
+.shiny{background:linear-gradient(110deg,#9aa4c7 35%,#fff 50%,#9aa4c7 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.hero__title{font-size:clamp(36px,7vw,86px);line-height:1.08;margin:14px 0 30px}
+.btn{display:inline-block;background:var(--ac);color:#021018;font-weight:600;padding:14px 28px;border-radius:999px;border:0;cursor:pointer;font-size:16px}
+.section{position:relative;padding:130px 5vw;max-width:1200px;margin:0 auto}
+.eyebrow{color:var(--ac);text-transform:uppercase;letter-spacing:.2em;font-size:13px;margin:0 0 14px}
+.section__title{font-size:clamp(32px,5vw,60px);margin:0 0 40px}
+.about__text{font-size:clamp(22px,3.2vw,40px);line-height:1.35;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:26px;--x:50%;--y:50%}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--x) var(--y),#00d4ff33,transparent 70%);opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}
+.card>*{position:relative}.card h3{margin:14px 0 6px}.card p{color:var(--mu);margin:0}.card__icon{font-size:30px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px;text-align:center}
+.stat__num{font-size:clamp(44px,6vw,78px);font-weight:700;display:block}.stat span{color:var(--mu)}
+.contact{max-width:none;overflow:hidden}.particles{position:absolute;inset:0;width:100%;height:100%}
+.contact__inner{position:relative;max-width:640px;margin:0 auto}
+.form{display:grid;gap:14px}
+.form input,.form textarea{background:#0e1020cc;border:1px solid var(--ln);border-radius:14px;padding:15px 18px;color:var(--ink);font:inherit}
+.form input:focus,.form textarea:focus{outline:2px solid var(--ac)}
+.sent{font-size:20px;color:var(--ac)}
+.footer{padding:30px 5vw;text-align:center;color:var(--mu);border-top:1px solid var(--ln)}
+@media(max-width:640px){.nav__links{gap:14px;font-size:14px}.nav__logo{font-size:18px}.section{padding:90px 5vw}}
+`
